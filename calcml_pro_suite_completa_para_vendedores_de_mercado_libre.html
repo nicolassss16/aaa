@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcML Pro — Suite Completa de Herramientas para Vendedores de Mercado Libre</title>
+  <meta name="description" content="Calculá precios de publicación en Mercado Libre Argentina (RI y Monotributista), analizá la competencia, simulá Hot Sale, Mercado Ads, Termómetro, Importación, SEO, Copy IA y Fotos de estudio con IA." />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- OpenGraph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CalcML Pro — Suite para Vendedores de Mercado Libre" />
+  <meta property="og:description" content="Del costo al resultado: 8 herramientas integradas para calcular precios, cuotas, Ads, reputación, importación, SEO y fotos con IA." />
+  <meta property="og:locale" content="es_AR" />
+
+  <!-- Favicon SVG embebido -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Crect x='14' y='12' width='36' height='40' rx='6' fill='none' stroke='%23FFE600' stroke-width='4'/%3E%3Cline x1='22' y1='22' x2='42' y2='22' stroke='%23FFE600' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='33' r='2.5' fill='%23FFE600'/%3E%3Ccircle cx='32' cy='33' r='2.5' fill='%23FFE600'/%3E%3Ccircle cx='40' cy='33' r='2.5' fill='%23FFE600'/%3E%3Ccircle cx='24' cy='42' r='2.5' fill='%23FFE600'/%3E%3Cline x1='31' y1='42' x2='41' y2='42' stroke='%23FFE600' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            ml: { yellow: '#FFE600', yellowHover: '#F5DC00', green: '#00A650' },
+            brand: { dark: '#0F172A', bg: '#F8FAFC', border: '#E2E8F0', emerald: '#10B981', blue: '#2563EB', indigo: '#4F46E5' }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+            'card-dark': '0 20px 45px -12px rgba(15, 23, 42, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .accordion-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease-out; }
+    .accordion-content.open { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-panel-animate { animation: fadeSlideIn 0.22s ease-out; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-[#FFE600] selection:text-[#0F172A]">
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+  <!-- ==================== MODAL DE CONFIGURACIÓN (PRODUCCIÓN) ==================== -->
+  <div id="config-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 bg-[#0F172A] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-[#FFE600]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <h3 class="text-sm font-bold">Configuración de Producción</h3>
+        </div>
+        <button id="btn-close-config" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="cfg-apikey" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Gemini API Key (opcional para hosting propio)</label>
+          <input id="cfg-apikey" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          <p class="text-[11px] text-slate-500 mt-1">Se guarda solo en tu navegador (<code class="bg-slate-100 px-1 rounded">localStorage</code>). Necesaria únicamente si subís este HTML a Netlify, Vercel o GitHub Pages y querés usar Copy IA y Fotos IA.</p>
+        </div>
+        <div>
+          <label for="cfg-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Número de WhatsApp (con código de país)</label>
+          <input id="cfg-whatsapp" type="text" placeholder="5491100000000" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          <p class="text-[11px] text-slate-500 mt-1">Actualiza automáticamente todos los botones de WhatsApp de la página.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btn-cancel-config" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+          <button id="btn-save-config" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#2563EB] text-white hover:bg-blue-700 shadow-sm">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. NAVBAR FIJA ==================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-[#0F172A] flex items-center justify-center shadow-sm group-hover:bg-slate-800 transition-colors">
+            <svg class="w-5 h-5 text-[#FFE600]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="4" y="3" width="16" height="18" rx="3" />
+              <line x1="8" y1="7" x2="16" y2="7" />
+              <circle cx="9" cy="12" r="1" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+              <circle cx="15" cy="12" r="1" fill="currentColor" stroke="none" />
+              <circle cx="9" cy="16" r="1" fill="currentColor" stroke="none" />
+              <line x1="12" y1="16" x2="16" y2="16" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-extrabold text-base tracking-tight text-[#0F172A] leading-none" id="brand-name-nav">CalcML Pro</span>
+            <span class="text-[11px] font-medium text-slate-500 mt-0.5">Suite Mercado Libre AR</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#como-funciona" class="hover:text-[#0F172A] transition-colors">Cómo funciona</a>
+          <a href="#suite" class="hover:text-[#0F172A] transition-colors">Suite</a>
+          <a href="#pensa-a-futuro" class="hover:text-[#0F172A] transition-colors">Pensá a futuro</a>
+          <a href="#preguntas" class="hover:text-[#0F172A] transition-colors">Preguntas</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2.5">
+          <button id="btn-open-config" type="button" title="Configurar API Key y WhatsApp" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
+            Configurar
+          </button>
+          <a href="#suite" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#2563EB] text-white hover:bg-blue-700 transition-all shadow-sm">
+            Ir a la Suite
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Abrir menú">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#E2E8F0] bg-white px-4 pt-3 pb-5 space-y-3 shadow-lg">
+      <nav class="flex flex-col space-y-2 text-sm font-medium text-slate-700">
+        <a href="#como-funciona" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50">Cómo funciona</a>
+        <a href="#suite" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50">Suite (8 herramientas)</a>
+        <a href="#pensa-a-futuro" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50">Pensá a futuro</a>
+        <a href="#preguntas" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50">Preguntas</a>
+      </nav>
+      <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+        <button id="btn-open-config-mobile" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#E2E8F0] bg-slate-50 text-slate-700">Configurar API</button>
+        <a href="#suite" class="mobile-nav-link text-center px-4 py-2.5 rounded-xl text-xs font-bold bg-[#2563EB] text-white">Ir a la Suite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO ==================== -->
+    <section id="como-funciona" class="pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-[#FFE600] text-[#0F172A] shadow-sm">
+            DEL COSTO AL RESULTADO
+          </span>
+          <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.12]">
+            Un cálculo en tres pasos.
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            La suite todo-en-uno para vendedores de Mercado Libre Argentina: precios, cuotas, competencia, Hot Sale, Ads, reputación, importación, SEO, Copy IA y fotos de estudio.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-7 shadow-soft">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFE600]/50 text-[#0F172A] font-extrabold text-sm mb-4">01</span>
+            <h2 class="text-lg font-bold text-[#0F172A]">Ingresá tu costo</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Partí del costo del producto en USD o ARS y definí el margen que querés agregar.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-7 shadow-soft">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFE600]/50 text-[#0F172A] font-extrabold text-sm mb-4">02</span>
+            <h2 class="text-lg font-bold text-[#0F172A]">Revisá las condiciones</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Ajustá los impuestos, comisiones, cargos, envío y financiación de tu operación.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-7 shadow-soft">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFE600]/50 text-[#0F172A] font-extrabold text-sm mb-4">03</span>
+            <h2 class="text-lg font-bold text-[#0F172A]">Compará los resultados</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Mirá el precio de publicación, cuotas, promociones y rentabilidad real en vivo.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs sm:text-sm font-medium text-slate-700 shadow-sm"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span>Costos y margen</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs sm:text-sm font-medium text-slate-700 shadow-sm"><span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>Comisiones e impuestos</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs sm:text-sm font-medium text-slate-700 shadow-sm"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Envíos y cargos</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs sm:text-sm font-medium text-slate-700 shadow-sm"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Cuotas y descuentos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SUITE DE 8 MÓDULOS ==================== -->
+    <section id="suite" class="py-14 sm:py-20 bg-white border-y border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold tracking-wider uppercase text-[#4F46E5]">WORKSPACE INTERACTIVO</span>
+            <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">Suite de 8 Herramientas ML</h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-700 self-start md:self-auto">
+            <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+            100% en tu navegador · Guardado local
+          </div>
+        </div>
+
+        <!-- BARRA DE PESTAÑAS (8 MÓDULOS) -->
+        <div class="mt-7 border-b border-[#E2E8F0] overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-1.5 min-w-max pb-3" role="tablist">
+            <button type="button" role="tab" data-tab="precios" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0F172A] text-white shadow-sm">
+              <span>1. Precios</span>
+            </button>
+            <button type="button" role="tab" data-tab="inversa" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+              <span>2. Inversa</span>
+            </button>
+            <button type="button" role="tab" data-tab="ofertas" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+              <span>3. Ofertas</span>
+            </button>
+            <button type="button" role="tab" data-tab="ads" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+              <span>4. Ads y Termómetro</span>
+            </button>
+            <button type="button" role="tab" data-tab="logistica" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+              <span>5. Logística e Imp.</span>
+            </button>
+            <button type="button" role="tab" data-tab="seo" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+              <span>6. SEO y Copy IA</span>
+            </button>
+            <button type="button" role="tab" data-tab="fotos" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+              <span>7. Fotos IA</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-extrabold rounded bg-indigo-100 text-indigo-700">IA</span>
+            </button>
+            <button type="button" role="tab" data-tab="catalogo" class="suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+              <span>8. Catálogo y Combos</span>
+              <span id="catalog-count-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 text-slate-700">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 1: PRECIOS ==================== -->
+        <div id="panel-precios" class="tab-panel tab-panel-animate mt-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+                <div>
+                  <h3 class="text-base font-bold text-[#0F172A]">Del costo al precio de publicación</h3>
+                  <p class="text-xs text-slate-500">Estructura fiscal RI o Monotributista con cálculo en tiempo real.</p>
+                </div>
+                <button id="btn-load-demo" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#E2E8F0] hover:bg-[#FFE600] hover:border-[#FFE600] transition-colors shadow-sm">
+                  Cargar ejemplo demo (USD 399)
+                </button>
+              </div>
+
+              <div>
+                <label for="input-sku" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nombre / SKU del producto</label>
+                <input id="input-sku" type="text" value="Auriculares Bluetooth Sony WH-1000XM5 Negro" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" data-fiscal="RI" class="fiscal-btn flex items-center justify-between px-4 py-3 rounded-xl border-2 border-[#0F172A] bg-white text-left">
+                  <div>
+                    <div class="text-sm font-bold text-[#0F172A]">Responsable Inscripto</div>
+                    <div class="text-[11px] text-emerald-600 font-medium">Recomendado para proyectar</div>
+                  </div>
+                  <span class="w-4 h-4 rounded-full border-4 border-[#0F172A] fiscal-dot"></span>
+                </button>
+                <button type="button" data-fiscal="MONO" class="fiscal-btn flex items-center justify-between px-4 py-3 rounded-xl border border-[#E2E8F0] bg-white/70 text-left">
+                  <div>
+                    <div class="text-sm font-semibold text-slate-700">Monotributista</div>
+                    <div class="text-[11px] text-slate-500">Sin discriminación de IVA</div>
+                  </div>
+                  <span class="w-4 h-4 rounded-full border border-slate-300 fiscal-dot"></span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div class="sm:col-span-7">
+                  <label for="input-costo" class="block text-sm font-semibold text-[#0F172A] mb-1.5">Costo neto del producto</label>
+                  <div class="flex rounded-xl overflow-hidden border border-[#E2E8F0] bg-white focus-within:ring-2 focus-within:ring-[#2563EB]">
+                    <div class="flex bg-slate-100 p-1 gap-1 border-r border-[#E2E8F0]">
+                      <button type="button" id="currency-usd" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0F172A] text-white">USD</button>
+                      <button type="button" id="currency-ars" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">ARS</button>
+                    </div>
+                    <input id="input-costo" type="number" min="0" step="any" value="399" class="w-full px-3.5 py-2.5 text-base font-bold bg-white focus:outline-none" />
+                  </div>
+                </div>
+                <div id="fx-container" class="sm:col-span-5">
+                  <label for="input-tc" class="block text-sm font-semibold text-[#0F172A] mb-1.5">Cotización USD</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">$</span>
+                    <input id="input-tc" type="number" min="1" step="any" value="1200" class="w-full pl-8 pr-3 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-base font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="input-margen" class="text-sm font-semibold text-[#0F172A]">Margen (%)</label>
+                    <div class="inline-flex bg-slate-200/70 p-0.5 rounded-lg text-[11px] font-semibold">
+                      <button type="button" id="margin-mode-costo" class="px-2 py-0.5 rounded-md bg-white text-[#0F172A] shadow-sm">s/ Costo</button>
+                      <button type="button" id="margin-mode-venta" class="px-2 py-0.5 rounded-md text-slate-600">s/ Venta</button>
+                    </div>
+                  </div>
+                  <div class="relative">
+                    <input id="input-margen" type="number" min="0" max="1000" step="0.5" value="35" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-base font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">%</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label class="text-sm font-semibold text-[#0F172A]">IVA</label>
+                    <span id="iva-mono-badge" class="hidden text-[11px] font-medium text-amber-600">No aplica en Mono</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-iva="21" class="iva-btn py-2.5 rounded-xl text-sm font-bold border-2 border-[#0F172A] bg-white text-[#0F172A]">21%</button>
+                    <button type="button" data-iva="10.5" class="iva-btn py-2.5 rounded-xl text-sm font-semibold border border-[#E2E8F0] bg-white text-slate-600">10,5%</button>
+                    <button type="button" data-iva="0" class="iva-btn py-2.5 rounded-xl text-sm font-semibold border border-[#E2E8F0] bg-white text-slate-600">0%</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Acordeón Condiciones -->
+              <div class="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+                <button id="toggle-conditions" type="button" class="w-full flex items-center justify-between px-4 sm:px-5 py-3.5 text-left hover:bg-slate-50">
+                  <div>
+                    <span class="block text-sm font-bold text-[#0F172A]">Condiciones de operación</span>
+                    <span class="block text-xs text-slate-500">Comisión ML, cargo fijo, envío, packaging, IIBB, banco, promo y cuotas</span>
+                  </div>
+                  <svg id="conditions-chevron" class="w-5 h-5 text-slate-400 transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                </button>
+                <div id="conditions-panel" class="accordion-content open">
+                  <div class="accordion-inner">
+                    <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">
+                      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label for="input-comision" class="block text-xs font-semibold text-slate-700 mb-1">Comisión ML (%)</label>
+                          <input id="input-comision" type="number" min="0" max="60" step="0.1" value="14.5" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold" />
+                        </div>
+                        <div>
+                          <label for="input-cargo-fijo" class="block text-xs font-semibold text-slate-700 mb-1">Cargo fijo ML ($)</label>
+                          <input id="input-cargo-fijo" type="number" min="0" step="100" value="0" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold" />
+                        </div>
+                        <div>
+                          <label for="input-envio" class="block text-xs font-semibold text-slate-700 mb-1">Envío ($)</label>
+                          <input id="input-envio" type="number" min="0" step="100" value="8500" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold" />
+                        </div>
+                        <div>
+                          <label for="input-packaging" class="block text-xs font-semibold text-slate-700 mb-1">Packaging ($)</label>
+                          <input id="input-packaging" type="number" min="0" step="50" value="1200" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold" />
+                        </div>
+                        <div>
+                          <label for="input-iibb" class="block text-xs font-semibold text-slate-700 mb-1">IIBB (%)</label>
+                          <input id="input-iibb" type="number" min="0" max="20" step="0.1" value="3.5" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold" />
+                        </div>
+                        <div>
+                          <label for="input-banco" class="block text-xs font-semibold text-slate-700 mb-1">Imp. bancario (%)</label>
+                          <input id="input-banco" type="number" min="0" max="10" step="0.1" value="1.2" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold" />
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 items-center">
+                        <div>
+                          <label for="input-descuento" class="block text-xs font-semibold text-slate-700 mb-1">Descuento promocional (%)</label>
+                          <input id="input-descuento" type="number" min="0" max="80" step="0.5" value="0" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold" />
+                        </div>
+                        <p class="text-[11px] text-slate-500">Calcula el precio "tachado" necesario para absorber la promoción sin perder margen.</p>
+                      </div>
+                      <div class="pt-2 border-t border-slate-100">
+                        <span class="block text-xs font-semibold text-slate-700 mb-2">Tasas adicionales de financiación (% sobre venta)</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                          <div><label class="block text-[11px] text-slate-500 mb-1">3 cuotas %</label><input id="input-c3" type="number" step="0.1" value="10.5" class="w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-bold" /></div>
+                          <div><label class="block text-[11px] text-slate-500 mb-1">6 cuotas %</label><input id="input-c6" type="number" step="0.1" value="16" class="w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-bold" /></div>
+                          <div><label class="block text-[11px] text-slate-500 mb-1">9 cuotas %</label><input id="input-c9" type="number" step="0.1" value="21.5" class="w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-bold" /></div>
+                          <div><label class="block text-[11px] text-slate-500 mb-1">12 cuotas %</label><input id="input-c12" type="number" step="0.1" value="25.5" class="w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-bold" /></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resultados en vivo -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24">
+              <div class="bg-[#0F172A] text-white rounded-2xl p-6 shadow-card-dark border border-slate-800 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                  <span class="text-[11px] font-bold tracking-widest uppercase text-slate-400">RESULTADO EN VIVO</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFE600] text-[#0F172A]">CONTADO Y CUOTAS</span>
+                </div>
+
+                <div id="calc-error" class="hidden p-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs"></div>
+
+                <div id="calc-results-container" class="space-y-4">
+                  <div class="p-4 rounded-2xl bg-slate-800/80 border border-emerald-500/30">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold uppercase text-emerald-400">Contado — PUBLICÁ:</span>
+                      <button id="btn-copy-contado" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-emerald-500 transition-colors">Copiar</button>
+                    </div>
+                    <div id="result-contado" class="mt-1.5 text-3xl sm:text-4xl font-extrabold">$ 0,00</div>
+                    <div id="promo-note" class="hidden mt-1.5 text-xs text-amber-300">Tachado <span id="promo-pct-label">0%</span> OFF · Cliente paga <span id="promo-final-price">$ 0,00</span></div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/60">
+                      <span class="block text-[10px] uppercase text-slate-400">Ganancia</span>
+                      <strong id="kpi-ganancia" class="text-sm font-extrabold text-emerald-400">$ 0</strong>
+                    </div>
+                    <div class="bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/60">
+                      <span class="block text-[10px] uppercase text-slate-400">Margen Real</span>
+                      <strong id="kpi-margen-real" class="text-sm font-extrabold text-white">0%</strong>
+                    </div>
+                    <div class="bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/60">
+                      <span class="block text-[10px] uppercase text-slate-400">ROI s/ Costo</span>
+                      <strong id="kpi-roi" class="text-sm font-extrabold text-[#FFE600]">0%</strong>
+                    </div>
+                  </div>
+
+                  <!-- Barra apilada -->
+                  <div class="bg-slate-800/40 rounded-xl p-3 border border-slate-800">
+                    <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-900">
+                      <div id="bar-costo" class="bg-blue-500 h-full transition-all" style="width:45%"></div>
+                      <div id="bar-ganancia" class="bg-emerald-500 h-full transition-all" style="width:20%"></div>
+                      <div id="bar-ml" class="bg-[#FFE600] h-full transition-all" style="width:20%"></div>
+                      <div id="bar-impuestos" class="bg-rose-400 h-full transition-all" style="width:15%"></div>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-400">
+                      <span><i class="inline-block w-2 h-2 rounded-full bg-blue-500 mr-1"></i>Costo <strong id="pct-costo" class="text-slate-200">0%</strong></span>
+                      <span><i class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1"></i>Ganancia <strong id="pct-ganancia" class="text-slate-200">0%</strong></span>
+                      <span><i class="inline-block w-2 h-2 rounded-full bg-[#FFE600] mr-1"></i>ML+Envío <strong id="pct-ml" class="text-slate-200">0%</strong></span>
+                      <span><i class="inline-block w-2 h-2 rounded-full bg-rose-400 mr-1"></i>Imp. <strong id="pct-impuestos" class="text-slate-200">0%</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- Cuotas -->
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="px-3 py-2 rounded-xl bg-slate-800/50 border border-slate-800"><span class="text-[11px] text-slate-400">3 cuotas</span><div id="result-c3" class="text-sm font-bold">$ 0</div><div id="sub-c3" class="text-[10px] text-slate-400">3 x $ 0</div></div>
+                    <div class="px-3 py-2 rounded-xl bg-slate-800/50 border border-slate-800"><span class="text-[11px] text-slate-400">6 cuotas</span><div id="result-c6" class="text-sm font-bold">$ 0</div><div id="sub-c6" class="text-[10px] text-slate-400">6 x $ 0</div></div>
+                    <div class="px-3 py-2 rounded-xl bg-slate-800/50 border border-slate-800"><span class="text-[11px] text-slate-400">9 cuotas</span><div id="result-c9" class="text-sm font-bold">$ 0</div><div id="sub-c9" class="text-[10px] text-slate-400">9 x $ 0</div></div>
+                    <div class="px-3 py-2 rounded-xl bg-slate-800/50 border border-slate-800"><span class="text-[11px] text-slate-400">12 cuotas</span><div id="result-c12" class="text-sm font-bold">$ 0</div><div id="sub-c12" class="text-[10px] text-slate-400">12 x $ 0</div></div>
+                  </div>
+
+                  <!-- Comparador RI vs Mono -->
+                  <div class="p-3 rounded-xl bg-indigo-950/50 border border-indigo-500/30">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">RI vs. Monotributista</span>
+                      <span id="comp-diff-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200">+0%</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                      <div><span class="text-slate-400 block text-[10px]">Resp. Inscripto</span><strong id="comp-ri-price">$ 0</strong></div>
+                      <div class="border-l border-indigo-500/30 pl-3"><span class="text-slate-400 block text-[10px]">Monotributista</span><strong id="comp-mono-price" class="text-emerald-300">$ 0</strong></div>
+                    </div>
+                  </div>
+
+                  <button id="btn-save-catalog" type="button" class="w-full py-3 rounded-xl text-sm font-bold bg-[#FFE600] text-[#0F172A] hover:bg-[#F5DC00] transition-colors">
+                    + Guardar en Mi Catálogo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 2: CALCULADORA INVERSA ==================== -->
+        <div id="panel-inversa" class="tab-panel tab-panel-animate hidden mt-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-4">
+              <h3 class="text-base font-bold text-[#0F172A]">Analizá el precio de la competencia</h3>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Precio publicado (ARS)</label>
+                <input id="inv-precio" type="number" value="950000" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-lg font-extrabold" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Tu costo neto (ARS)</label><input id="inv-costo" type="number" value="478800" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Condición fiscal</label>
+                  <select id="inv-fiscal" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-semibold">
+                    <option value="RI" selected>Resp. Inscripto (IVA 21%)</option>
+                    <option value="RI105">Resp. Inscripto (IVA 10,5%)</option>
+                    <option value="MONO">Monotributista</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Comisión %</label><input id="inv-comision" type="number" step="0.1" value="14.5" class="w-full px-2.5 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-semibold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">IIBB+Bco %</label><input id="inv-iibb" type="number" step="0.1" value="4.7" class="w-full px-2.5 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-semibold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Envío+Fijo $</label><input id="inv-envio" type="number" value="8500" class="w-full px-2.5 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-semibold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Packaging $</label><input id="inv-pack" type="number" value="1200" class="w-full px-2.5 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-semibold" /></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div id="inv-semaforo" class="rounded-2xl p-5 border flex items-center gap-4 bg-emerald-50 border-emerald-200">
+                <div id="inv-semaforo-icon" class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xl shrink-0">✓</div>
+                <div>
+                  <h4 id="inv-semaforo-title" class="text-base font-extrabold text-emerald-900">Operación Rentable</h4>
+                  <p id="inv-semaforo-desc" class="text-xs text-emerald-800 mt-0.5"></p>
+                </div>
+              </div>
+              <div class="bg-[#0F172A] text-white rounded-2xl p-6 shadow-card-dark space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-slate-800/70"><span class="text-[11px] uppercase text-slate-400">Dinero limpio en cuenta</span><div id="inv-neto-mano" class="text-2xl font-extrabold mt-1">$ 0,00</div></div>
+                  <div class="p-4 rounded-xl bg-slate-800/70"><span class="text-[11px] uppercase text-slate-400">Ganancia Neta Real</span><div id="inv-ganancia" class="text-2xl font-extrabold text-emerald-400 mt-1">$ 0,00</div></div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="p-3 rounded-xl bg-slate-800/40"><span class="text-[10px] uppercase text-slate-400 block">Margen Real</span><strong id="inv-margen" class="text-base font-extrabold">0%</strong></div>
+                  <div class="p-3 rounded-xl bg-slate-800/40"><span class="text-[10px] uppercase text-slate-400 block">ROI s/ Costo</span><strong id="inv-roi" class="text-base font-extrabold text-[#FFE600]">0%</strong></div>
+                  <div class="p-3 rounded-xl bg-slate-800/40"><span class="text-[10px] uppercase text-slate-400 block">Equilibrio ($0)</span><strong id="inv-breakeven" class="text-sm font-extrabold text-blue-400">$ 0</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 3: OFERTAS / HOT SALE ==================== -->
+        <div id="panel-ofertas" class="tab-panel tab-panel-animate hidden mt-8">
+          <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-[#0F172A]">Simulador de Ofertas, CyberMonday y Hot Sale</h3>
+                <p class="text-xs text-slate-500">Compará el impacto de descontar directo vs. subir el precio tachado.</p>
+              </div>
+              <button id="btn-sync-offer" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#E2E8F0] hover:bg-[#FFE600] transition-colors">Traer datos de Pestaña 1</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-4"><label class="block text-xs font-semibold text-slate-700 mb-1">Precio actual (ARS)</label><input id="off-precio" type="number" value="1050000" class="w-full px-3 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-base font-bold" /></div>
+              <div class="md:col-span-3"><label class="block text-xs font-semibold text-slate-700 mb-1">Margen actual (%)</label><input id="off-margen-actual" type="number" step="0.5" value="18" class="w-full px-3 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-base font-bold" /></div>
+              <div class="md:col-span-5">
+                <span class="block text-xs font-semibold text-slate-700 mb-1">Descuento (% OFF)</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-off="10" class="off-preset-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E8F0]">10%</button>
+                  <button type="button" data-off="15" class="off-preset-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white border border-[#0F172A]">15%</button>
+                  <button type="button" data-off="20" class="off-preset-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E8F0]">20%</button>
+                  <button type="button" data-off="25" class="off-preset-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E8F0]">25%</button>
+                  <button type="button" data-off="30" class="off-preset-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E8F0]">30%</button>
+                  <input id="off-pct" type="number" min="1" max="75" value="15" class="w-16 px-2 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-bold text-center" />
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-soft space-y-3">
+                <div class="flex justify-between"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">ESCENARIO A · DIRECTO</span><span id="off-a-status" class="text-xs font-bold text-amber-600"></span></div>
+                <div class="flex justify-between items-baseline"><span class="text-xs text-slate-500">Precio final al comprador</span><strong id="off-a-final" class="text-xl font-extrabold">$ 0</strong></div>
+                <div class="flex justify-between items-baseline pt-2 border-t border-slate-100"><span class="text-xs text-slate-500">Ganancia pasa de <span id="off-base-gain">$ 0</span> a:</span><strong id="off-a-gain" class="text-base font-extrabold">$ 0</strong></div>
+                <div class="flex justify-between items-baseline"><span class="text-xs text-slate-500">Nuevo margen real</span><strong id="off-a-margin" class="text-sm font-bold">0%</strong></div>
+              </div>
+              <div class="bg-[#0F172A] text-white rounded-2xl p-6 shadow-card-dark space-y-3">
+                <div class="flex justify-between"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">ESCENARIO B · TACHADO</span><span class="text-xs font-bold text-[#FFE600]">Ganancia intacta</span></div>
+                <div class="flex justify-between items-baseline"><span class="text-xs text-slate-400">Precio lista ("tachado") a publicar</span><strong id="off-b-tachado" class="text-2xl font-extrabold text-[#FFE600]">$ 0</strong></div>
+                <div class="flex justify-between items-baseline pt-2 border-t border-slate-800"><span class="text-xs text-slate-400">Cliente paga (con <span id="off-b-pct">15%</span> OFF)</span><strong id="off-b-final" class="text-base font-bold">$ 0</strong></div>
+                <div class="flex justify-between items-baseline"><span class="text-xs text-slate-400">Tu ganancia protegida</span><strong id="off-b-gain" class="text-sm font-bold text-emerald-400">$ 0</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 4: ADS Y TERMÓMETRO ==================== -->
+        <div id="panel-ads" class="tab-panel tab-panel-animate hidden mt-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Sub-módulo A: Mercado Ads (ACOS / ROAS) -->
+            <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-5">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-[#2563EB]">MERCADO ADS</span>
+                  <h3 class="text-base font-bold text-[#0F172A]">Calculadora de ACOS Máximo y ROAS</h3>
+                </div>
+                <button id="btn-sync-ads" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#E2E8F0] hover:bg-[#FFE600] transition-colors">Traer de Pestaña 1</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Precio Venta ($)</label><input id="ads-precio" type="number" value="1050000" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Ganancia Neta ($)</label><input id="ads-ganancia" type="number" value="175000" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Margen a conservar %</label><input id="ads-conservar" type="number" min="0" max="80" step="0.5" value="8" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+              </div>
+              <div class="bg-[#0F172A] text-white rounded-2xl p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                    <span class="text-[10px] uppercase text-slate-400 block">ACOS Equilibrio ($0)</span>
+                    <strong id="ads-acos-max" class="text-2xl font-extrabold text-[#FFE600]">0%</strong>
+                    <span class="block text-[10px] text-slate-400 mt-0.5">ROAS mín: <strong id="ads-roas-min" class="text-white">0x</strong></span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-800/80 border border-emerald-500/30">
+                    <span class="text-[10px] uppercase text-emerald-400 block">ACOS Objetivo</span>
+                    <strong id="ads-acos-obj" class="text-2xl font-extrabold text-emerald-400">0%</strong>
+                    <span class="block text-[10px] text-slate-400 mt-0.5">ROAS obj: <strong id="ads-roas-obj" class="text-white">0x</strong></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
+                  <span class="text-slate-400">Presupuesto máx. de Ads por venta (objetivo):</span>
+                  <strong id="ads-budget" class="text-base font-extrabold text-white">$ 0</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-módulo B: Simulador de Termómetro -->
+            <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-5">
+              <div class="pb-3 border-b border-[#E2E8F0]">
+                <span class="text-[11px] font-bold uppercase text-emerald-600">REPUTACIÓN ML (ÚLTIMOS 60 DÍAS)</span>
+                <h3 class="text-base font-bold text-[#0F172A]">Simulador de Termómetro</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Ventas totales</label><input id="rep-ventas" type="number" min="1" value="120" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Reclamos</label><input id="rep-reclamos" type="number" min="0" value="3" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Cancelaciones</label><input id="rep-cancel" type="number" min="0" value="1" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Demoras</label><input id="rep-demoras" type="number" min="0" value="8" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+              </div>
+
+              <!-- Termómetro visual de 5 colores -->
+              <div>
+                <div class="flex items-center justify-between text-xs font-bold mb-2">
+                  <span>Estado estimado:</span>
+                  <span id="rep-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Verde Oscuro</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 h-3.5">
+                  <div id="term-1" class="rounded-l-full bg-rose-500/25 transition-all"></div>
+                  <div id="term-2" class="bg-orange-400/25 transition-all"></div>
+                  <div id="term-3" class="bg-yellow-400/25 transition-all"></div>
+                  <div id="term-4" class="bg-lime-400/25 transition-all"></div>
+                  <div id="term-5" class="rounded-r-full bg-emerald-500 transition-all ring-2 ring-emerald-600"></div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-2 text-xs">
+                <div class="flex justify-between"><span>Reclamos (límite Verde ≤ 2%):</span><strong id="rep-pct-rec">2,5%</strong></div>
+                <div class="flex justify-between"><span>Cancelaciones (límite Verde ≤ 2%):</span><strong id="rep-pct-can">0,8%</strong></div>
+                <div class="flex justify-between"><span>Demoras (límite Verde ≤ 10%):</span><strong id="rep-pct-dem">6,7%</strong></div>
+                <div id="rep-recovery" class="pt-2 mt-2 border-t border-slate-100 font-semibold text-[#2563EB]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 5: LOGÍSTICA E IMPORTACIÓN ==================== -->
+        <div id="panel-logistica" class="tab-panel tab-panel-animate hidden mt-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Sub-módulo A: Landed Cost -->
+            <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-4">
+              <div class="pb-3 border-b border-[#E2E8F0]">
+                <span class="text-[11px] font-bold uppercase text-[#2563EB]">IMPORTACIÓN / COURIER</span>
+                <h3 class="text-base font-bold text-[#0F172A]">Calculadora de Costo Puesto en Depósito (Landed Cost)</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">FOB Unitario (USD)</label><input id="imp-fob" type="number" step="any" value="18" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Cantidad (u.)</label><input id="imp-qty" type="number" min="1" value="100" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Flete Intl. (USD)</label><input id="imp-flete" type="number" step="any" value="350" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Aranceles/Imp. (%)</label><input id="imp-arancel" type="number" step="0.5" value="35" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Gastos locales (ARS)</label><input id="imp-local" type="number" value="180000" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de cambio ($)</label><input id="imp-tc" type="number" value="1200" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+              </div>
+              <div class="bg-[#0F172A] text-white rounded-2xl p-5 space-y-3">
+                <div class="flex justify-between items-baseline"><span class="text-xs text-slate-400">Inversión total del lote</span><strong id="imp-total-usd" class="text-sm font-bold">USD 0,00</strong></div>
+                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+                  <div><span class="text-[10px] uppercase text-slate-400 block">Costo Unitario USD</span><strong id="imp-unit-usd" class="text-xl font-extrabold text-[#FFE600]">USD 0,00</strong></div>
+                  <div><span class="text-[10px] uppercase text-slate-400 block">Costo Unitario ARS</span><strong id="imp-unit-ars" class="text-xl font-extrabold text-emerald-400">$ 0</strong></div>
+                </div>
+                <button id="btn-send-landed" type="button" class="w-full mt-2 py-2.5 rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Usar este costo en Pestaña 1 (Precios) →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sub-módulo B: Peso Volumétrico -->
+            <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-4">
+              <div class="pb-3 border-b border-[#E2E8F0]">
+                <span class="text-[11px] font-bold uppercase text-amber-600">MERCADO ENVÍOS</span>
+                <h3 class="text-base font-bold text-[#0F172A]">Calculadora de Peso Volumétrico</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Largo (cm)</label><input id="vol-l" type="number" min="1" value="35" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Ancho (cm)</label><input id="vol-a" type="number" min="1" value="25" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Alto (cm)</label><input id="vol-h" type="number" min="1" value="20" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Peso real (kg)</label><input id="vol-kg" type="number" min="0.1" step="0.1" value="1.5" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" /></div>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-3">
+                <div class="grid grid-cols-2 gap-4">
+                  <div><span class="text-[11px] text-slate-500 block">Peso Volumétrico (L×A×H / 4000)</span><strong id="vol-calc" class="text-xl font-extrabold text-[#0F172A]">0,00 kg</strong></div>
+                  <div><span class="text-[11px] text-slate-500 block">Peso Facturable ML</span><strong id="vol-billable" class="text-xl font-extrabold text-[#2563EB]">0,00 kg</strong></div>
+                </div>
+                <div id="vol-alert" class="p-3 rounded-xl text-xs font-medium bg-amber-50 border border-amber-200 text-amber-800"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 6: SEO Y COPY IA ==================== -->
+        <div id="panel-seo" class="tab-panel tab-panel-animate hidden mt-8 space-y-8">
+          <!-- Sub-módulo A: Títulos SEO -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-4">
+              <h3 class="text-base font-bold text-[#0F172A]">Optimizador de Títulos SEO</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="seo-producto" type="text" value="Auriculares Inalámbricos" placeholder="Producto" class="seo-part px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm" />
+                <input id="seo-marca" type="text" value="Sony" placeholder="Marca" class="seo-part px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm" />
+                <input id="seo-modelo" type="text" value="WH-1000XM5" placeholder="Modelo" class="seo-part px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm" />
+                <input id="seo-spec" type="text" value="Cancelación Ruido Negro" placeholder="Especificación" class="seo-part px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>Título final</span><span id="seo-char-count" class="text-emerald-600">0 / 60</span></div>
+                <div class="flex gap-2">
+                  <input id="seo-final" type="text" maxlength="80" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm font-bold" />
+                  <button id="btn-copy-seo" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white shrink-0">Copiar</button>
+                </div>
+                <div class="mt-2 w-full h-2 rounded-full bg-slate-200 overflow-hidden"><div id="seo-char-bar" class="h-full bg-emerald-500 transition-all" style="width:90%"></div></div>
+              </div>
+              <ul id="seo-checks" class="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-1.5 text-xs"></ul>
+            </div>
+
+            <!-- Vista previa tarjeta ML -->
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-soft">
+                <div class="flex justify-between items-center mb-3">
+                  <span class="text-xs font-bold uppercase text-slate-400">Vista Previa ML</span>
+                  <button type="button" data-jump-tab="fotos" class="text-xs font-semibold text-indigo-600 hover:underline">Cambiar foto con IA →</button>
+                </div>
+                <div class="max-w-[270px] mx-auto bg-white rounded-xl border border-slate-200 overflow-hidden shadow-md">
+                  <div class="relative aspect-square bg-white flex items-center justify-center p-4 border-b border-slate-100">
+                    <img id="seo-preview-img" src="" alt="Preview" class="hidden w-full h-full object-contain" />
+                    <div id="seo-preview-placeholder" class="text-center text-xs text-slate-400 p-4">Aplicá una foto desde <strong>7. Fotos IA</strong></div>
+                    <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold bg-orange-500 text-white">MÁS VENDIDO</span>
+                  </div>
+                  <div class="p-3.5 space-y-1.5">
+                    <h4 id="seo-preview-title" class="text-sm text-slate-800 line-clamp-2"></h4>
+                    <div id="seo-preview-price" class="text-2xl font-medium text-slate-900">$ 0</div>
+                    <div class="text-xs text-[#00A650] font-bold">Envío gratis ⚡ FULL</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-módulo B: Redactor IA (Gemini) -->
+          <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase text-indigo-600">REDACTOR IA (GEMINI)</span>
+                <h3 class="text-base font-bold text-[#0F172A]">Descripciones ML en texto plano y Respuestas a Clientes</h3>
+              </div>
+              <div class="inline-flex bg-slate-200/70 p-1 rounded-xl text-xs font-bold">
+                <button type="button" id="copy-mode-desc" class="px-3 py-1.5 rounded-lg bg-white text-[#0F172A] shadow-sm">Descripción + FAQs</button>
+                <button type="button" id="copy-mode-reply" class="px-3 py-1.5 rounded-lg text-slate-600">Respuesta / Reclamo</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="space-y-3">
+                <div id="copy-tone-wrapper" class="hidden">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Tono de respuesta</label>
+                  <select id="copy-tone" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
+                    <option value="comercial">Comercial (cerrar venta rápido)</option>
+                    <option value="resolutivo">Resolutivo (destrabar reclamo y evitar mediación)</option>
+                  </select>
+                </div>
+                <textarea id="copy-input" rows="4" placeholder="Describí el producto y 3 datos clave (o pegá la pregunta/reclamo del comprador)..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm resize-none">Auriculares Sony WH-1000XM5, 30 horas de batería, cancelación activa de ruido, carga rápida USB-C, incluye estuche rígido y cable aux.</textarea>
+                <button id="btn-generate-copy" type="button" class="w-full py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-[#2563EB] to-[#4F46E5] text-white hover:opacity-95 transition-opacity disabled:opacity-50">
+                  Generar texto con Gemini IA
+                </button>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-slate-600">Resultado listo para copiar</span>
+                  <button id="btn-copy-ai-text" type="button" class="text-xs font-bold text-[#2563EB] hover:underline">Copiar texto</button>
+                </div>
+                <textarea id="copy-output" rows="6" readonly placeholder="El texto generado aparecerá acá sin HTML, listo para pegar en Mercado Libre..." class="w-full flex-1 px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-xs sm:text-sm text-slate-700 leading-relaxed"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 7: FOTOS IA (ESTUDIO ML) ==================== -->
+        <div id="panel-fotos" class="tab-panel tab-panel-animate hidden mt-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-indigo-600">ESTUDIO FOTOGRÁFICO IA</span>
+                  <h3 class="text-base font-bold text-[#0F172A]">Fotos de portada y catálogo</h3>
+                </div>
+                <button id="btn-pull-product-ai" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#E2E8F0] hover:bg-[#FFE600]">Traer producto</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-style="white" class="ai-style-btn text-left p-3 rounded-xl border-2 border-[#4F46E5] bg-indigo-50/60"><div class="text-xs font-bold">Fondo Blanco Puro</div><div class="text-[10px] text-slate-500">Normativa portada ML</div></button>
+                <button type="button" data-style="lifestyle" class="ai-style-btn text-left p-3 rounded-xl border border-[#E2E8F0] bg-white"><div class="text-xs font-bold">Lifestyle / En Uso</div><div class="text-[10px] text-slate-500">Ambiente luminoso</div></button>
+                <button type="button" data-style="minimal" class="ai-style-btn text-left p-3 rounded-xl border border-[#E2E8F0] bg-white"><div class="text-xs font-bold">Estudio Minimalista</div><div class="text-[10px] text-slate-500">Sombras suaves</div></button>
+                <button type="button" data-style="macro" class="ai-style-btn text-left p-3 rounded-xl border border-[#E2E8F0] bg-white"><div class="text-xs font-bold">Detalle / Macro</div><div class="text-[10px] text-slate-500">Texturas y calidad</div></button>
+              </div>
+
+              <textarea id="ai-prompt" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm resize-none">Auriculares inalámbricos over-ear Sony WH-1000XM5 color negro mate, vista de tres cuartos</textarea>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-aspect="1:1" class="ai-aspect-btn py-2 rounded-xl text-xs font-bold border-2 border-[#4F46E5] bg-white">1:1 Cuadrado</button>
+                <button type="button" data-aspect="4:3" class="ai-aspect-btn py-2 rounded-xl text-xs font-semibold border border-[#E2E8F0] bg-white text-slate-600">4:3 Clásico</button>
+                <button type="button" data-aspect="16:9" class="ai-aspect-btn py-2 rounded-xl text-xs font-semibold border border-[#E2E8F0] bg-white text-slate-600">16:9 Banner</button>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-xs font-semibold text-slate-600">Foto casera de referencia (opcional)</span><button id="btn-remove-ref" type="button" class="hidden text-xs font-semibold text-rose-600">Quitar</button></div>
+                <div id="ai-dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-3.5 text-center bg-white cursor-pointer hover:border-indigo-400">
+                  <input id="ai-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                  <div id="ai-dropzone-empty" class="text-xs text-slate-500">Arrastrá una foto o <span class="text-indigo-600 font-semibold underline">elegí un archivo</span></div>
+                  <div id="ai-dropzone-preview" class="hidden flex items-center gap-3 text-left">
+                    <img id="ai-ref-thumb" src="" alt="Ref" class="w-12 h-12 rounded-lg object-cover border" />
+                    <span id="ai-ref-name" class="text-xs font-bold truncate"></span>
+                  </div>
+                </div>
+              </div>
+
+              <button id="btn-generate-ai" type="button" class="w-full py-3.5 rounded-xl text-sm font-bold bg-gradient-to-r from-[#2563EB] to-[#4F46E5] text-white hover:opacity-95 disabled:opacity-50">
+                <span id="ai-btn-text">Generar Foto con IA</span>
+              </button>
+              <div id="ai-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700"></div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="bg-[#0F172A] text-white rounded-2xl p-5 shadow-card-dark border border-slate-800">
+                <div class="relative aspect-square w-full rounded-xl bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center">
+                  <div id="ai-empty-state" class="text-center p-6 text-xs text-slate-400">Tu foto de estudio aparecerá acá.</div>
+                  <div id="ai-loading-state" class="hidden flex flex-col items-center p-6 text-center">
+                    <div class="w-10 h-10 rounded-full border-4 border-slate-700 border-t-[#FFE600] animate-spin mb-3"></div>
+                    <span class="text-xs font-bold">Revelando foto con Gemini IA...</span>
+                  </div>
+                  <img id="ai-result-img" src="" alt="Foto IA" class="hidden w-full h-full object-contain bg-white" />
+                </div>
+                <div id="ai-result-actions" class="hidden mt-4 grid grid-cols-2 gap-2.5">
+                  <button id="btn-download-ai" type="button" class="py-2.5 rounded-xl text-xs font-bold bg-white text-[#0F172A]">Descargar PNG</button>
+                  <button id="btn-apply-seo" type="button" class="py-2.5 rounded-xl text-xs font-bold bg-[#FFE600] text-[#0F172A]">Usar en Vista Previa SEO</button>
+                </div>
+                <div id="ai-gallery-wrapper" class="hidden mt-4 pt-3 border-t border-slate-800">
+                  <div id="ai-gallery" class="flex gap-2 overflow-x-auto pb-1"></div>
+                </div>
+              </div>
+              <div class="bg-blue-50/70 rounded-xl border border-blue-100 p-4 text-xs text-slate-700">
+                <strong class="text-[#2563EB] block mb-1">Checklist Portada ML:</strong>
+                Fondo blanco puro #FFFFFF · Sin textos ni logos · Formato 1:1 (1200×1200 px) · Producto centrado.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PESTAÑA 8: MI CATÁLOGO Y COMBOS ==================== -->
+        <div id="panel-catalogo" class="tab-panel tab-panel-animate hidden mt-8 space-y-6">
+          <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
+              <div>
+                <h3 class="text-base font-bold text-[#0F172A]">Mi Catálogo Guardado</h3>
+                <p class="text-xs text-slate-500">Tildá 2 o más productos para armar un Combo abajo.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center bg-white border border-[#E2E8F0] rounded-xl overflow-hidden">
+                  <span class="px-2.5 text-xs font-bold text-slate-500 bg-slate-50 py-2">USD $</span>
+                  <input id="cat-bulk-tc" type="number" value="1200" class="w-20 px-2 py-2 text-xs font-bold focus:outline-none" />
+                  <button id="btn-bulk-update-usd" type="button" class="px-3 py-2 text-xs font-bold bg-[#2563EB] text-white">Recalcular</button>
+                </div>
+                <button id="btn-export-csv" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white">Exportar CSV (Excel)</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-xl border border-[#E2E8F0]">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#E2E8F0] bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+                    <th class="py-3 px-3 w-10 text-center">Combo</th>
+                    <th class="py-3 px-4">Producto / SKU</th>
+                    <th class="py-3 px-4">Costo</th>
+                    <th class="py-3 px-4">Publicar Contado</th>
+                    <th class="py-3 px-4">Ganancia</th>
+                    <th class="py-3 px-4 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="catalog-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+
+            <!-- Armador de Combos / Packs -->
+            <div id="combo-builder" class="bg-[#0F172A] text-white rounded-2xl p-5 sm:p-6 border border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-[#FFE600]">ARMADOR DE COMBOS / PACKS</span>
+                  <h4 class="text-sm font-bold mt-0.5">Unificá envío y cargo fijo para subir el ticket promedio</h4>
+                </div>
+                <span id="combo-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">0 seleccionados</span>
+              </div>
+              <div id="combo-empty" class="text-xs text-slate-400">Seleccioná al menos 2 productos en la tabla superior para simular un pack.</div>
+              <div id="combo-results" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
+                <div><span class="text-[10px] uppercase text-slate-400 block">Suma por separado</span><strong id="combo-sep" class="text-lg font-bold text-slate-300">$ 0</strong></div>
+                <div><span class="text-[10px] uppercase text-emerald-400 block">Ahorro en envíos/fijos</span><strong id="combo-save" class="text-lg font-extrabold text-emerald-400">$ 0</strong></div>
+                <div><span class="text-[10px] uppercase text-[#FFE600] block">Precio sugerido Combo</span><strong id="combo-price" class="text-xl font-extrabold text-[#FFE600]">$ 0</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. PENSÁ A FUTURO ==================== -->
+    <section id="pensa-a-futuro" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#FFE600]/60 text-[#0F172A]">PENSÁ A FUTURO</span>
+            <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">Calculá pensando en el crecimiento de tu negocio.</h2>
+            <div class="mt-5 space-y-4 text-base text-slate-600 leading-relaxed">
+              <p>Nuestra calculadora toma como base la estructura de costos de un <strong class="text-[#0F172A]">Responsable Inscripto</strong>. Recomendamos utilizar este criterio aunque hoy tengas otra condición fiscal, para evaluar desde el principio si tus precios y márgenes pueden sostenerse cuando tu negocio crezca.</p>
+              <p>Si aumentan tus ventas y pasás a ser Responsable Inscripto, necesitás que los números sigan funcionando. Un producto que hoy parece rentable puede dejar de serlo cuando cambia la estructura de costos e impuestos.</p>
+              <p><strong class="text-[#0F172A]">No alcanza con competir hoy: también necesitás poder sostener el negocio mañana.</strong></p>
+            </div>
+            <div class="mt-8">
+              <a href="#" class="wa-dynamic-link inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold bg-[#10B981] text-white hover:bg-emerald-600 transition-all shadow-md" target="_blank" rel="noopener noreferrer">
+                Consultar mi caso por WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-4 lg:mt-12">
+            <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-soft">
+              <h3 class="text-sm font-bold text-[#0F172A]">Productos con impuestos internos</h3>
+              <p class="mt-1 text-sm text-slate-600">La calculadora no contempla una lógica específica para productos alcanzados por impuestos internos.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-soft">
+              <h3 class="text-sm font-bold text-[#0F172A]">Referencia fiscal CABA / GBA</h3>
+              <p class="mt-1 text-sm text-slate-600">La referencia fiscal es CABA/GBA. Los resultados son estimaciones orientativas y no reemplazan el asesoramiento contable.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PREGUNTAS FRECUENTES ==================== -->
+    <section id="preguntas" class="py-16 sm:py-20 bg-white border-t border-[#E2E8F0]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold tracking-wider uppercase text-[#2563EB]">SOBRE EL CÁLCULO</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#0F172A]">Preguntas de uso.</h2>
+        </div>
+        <div class="mt-10 space-y-3" id="faq-list">
+          <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm sm:text-base"><span>¿Qué calcula y qué necesito ingresar?</span><span class="faq-chevron transition-transform rotate-180">▾</span></button>
+            <div class="accordion-content open"><div class="accordion-inner"><div class="px-5 pb-4 text-sm text-slate-600">Estima el precio de publicación para un costo y margen elegidos contemplando IVA, comisiones, IIBB, cargos fijos, envío, cuotas y promociones.</div></div></div>
+          </div>
+          <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm sm:text-base"><span>¿Compara mi precio con el de otros vendedores?</span><span class="faq-chevron transition-transform">▾</span></button>
+            <div class="accordion-content"><div class="accordion-inner"><div class="px-5 pb-4 text-sm text-slate-600">Sí: en la pestaña <strong>2. Inversa</strong> podés cargar el precio de cualquier competidor para ver tu ganancia neta real y tu punto de equilibrio.</div></div></div>
+          </div>
+          <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm sm:text-base"><span>¿Me sirve si soy monotributista?</span><span class="faq-chevron transition-transform">▾</span></button>
+            <div class="accordion-content"><div class="accordion-inner"><div class="px-5 pb-4 text-sm text-slate-600">Sí. Podés alternar entre Monotributista y Responsable Inscripto y comparar ambos resultados lado a lado para proyectar el crecimiento de tu negocio.</div></div></div>
+          </div>
+          <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm sm:text-base"><span>¿Las tarifas se actualizan automáticamente?</span><span class="faq-chevron transition-transform">▾</span></button>
+            <div class="accordion-content"><div class="accordion-inner"><div class="px-5 pb-4 text-sm text-slate-600">Todos los parámetros son editables para que puedas ajustarlos al instante ante cambios de comisiones, envíos o tasas de cuotas de Mercado Libre.</div></div></div>
+          </div>
+          <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm sm:text-base"><span>¿Cómo funcionan la calculadora de Mercado Ads y el Termómetro?</span><span class="faq-chevron transition-transform">▾</span></button>
+            <div class="accordion-content"><div class="accordion-inner"><div class="px-5 pb-4 text-sm text-slate-600">La herramienta de Ads calcula el ACOS máximo que podés pagar sin perder plata según tu ganancia neta. El simulador de Termómetro compara tus reclamos, cancelaciones y demoras contra los umbrales de ML y te indica cuántas ventas limpias necesitás para volver a Verde.</div></div></div>
+          </div>
+          <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between px-5 py-4 text-left font-bold text-sm sm:text-base"><span>¿Dónde se guardan mis productos y mi API Key?</span><span class="faq-chevron transition-transform">▾</span></button>
+            <div class="accordion-content"><div class="accordion-inner"><div class="px-5 pb-4 text-sm text-slate-600">Todo se guarda exclusivamente en el almacenamiento local (<code class="bg-slate-200 px-1 rounded">localStorage</code>) de tu propio navegador. Ningún dato de tu catálogo ni tus costos se envía a servidores externos.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="bg-[#0F172A] text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>Estimaciones orientativas. Herramienta independiente no afiliada a MercadoLibre S.R.L.</p>
+      <p>© <span id="current-year"></span> <span id="brand-name-footer">CalcML Pro</span></p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT PRINCIPAL ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== CONFIGURACIÓN CENTRALIZADA (EDITABLE PARA PRODUCCIÓN) ====================
+      const APP_CONFIG = {
+        BRAND_NAME: 'CalcML Pro',
+        WHATSAPP_NUMBER: '5491100000000',
+        WHATSAPP_MSG: 'Hola, quiero consultar por la Suite CalcML Pro',
+        DEFAULT_TC: 1200,
+        DEFAULT_COMISION: 14.5,
+        DEFAULT_IIBB: 3.5,
+        DEFAULT_BANCO: 1.2,
+      };
+
+      const CFG_KEY = 'calcml_pro_user_cfg_v1';
+      function getUserConfig() {
+        try {
+          return JSON.parse(localStorage.getItem(CFG_KEY)) || {};
+        } catch { return {}; }
+      }
+      function getApiKey() {
+        return (getUserConfig().apiKey || '').trim();
+      }
+      function getWhatsAppNumber() {
+        return (getUserConfig().whatsapp || APP_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, '');
+      }
+      function applyWhatsAppLinks() {
+        const url = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(APP_CONFIG.WHATSAPP_MSG)}`;
+        document.querySelectorAll('.wa-dynamic-link').forEach((a) => (a.href = url));
+      }
+
+      // -------------------- UTILIDADES --------------------
+      function formatARS(val, dec = 2) {
+        if (!Number.isFinite(val)) return '$ 0,00';
+        return '$ ' + val.toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+      function num(el, fb = 0) {
+        const v = parseFloat(el.value);
+        return Number.isFinite(v) && v >= 0 ? v : fb;
+      }
+      function showToast(msg, type = 'success') {
+        const c = document.getElementById('toast-container');
+        const t = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-600 border-rose-400' : 'bg-[#0F172A] border-emerald-500/50';
+        t.className = `pointer-events-auto px-4 py-3 rounded-xl border text-white shadow-xl text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${bg}`;
+        t.textContent = msg;
+        c.appendChild(t);
+        requestAnimationFrame(() => t.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => { t.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => t.remove(), 300); }, 2600);
+      }
+      function copyText(text, msg = 'Copiado al portapapeles') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch { showToast('No se pudo copiar', 'error'); }
+        finally { document.body.removeChild(ta); }
+      }
+      async function fetchWithBackoff(url, options, maxRetries = 3) {
+        let delay = 1000;
+        for (let i = 0; i <= maxRetries; i++) {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+          if ((res.status === 429 || res.status >= 500) && i < maxRetries) {
+            await new Promise((r) => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          const txt = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status}: ${txt.slice(0, 140)}`);
+        }
+      }
+
+      // -------------------- MODAL CONFIGURACIÓN --------------------
+      const cfgModal = document.getElementById('config-modal');
+      const openConfig = () => {
+        const cfg = getUserConfig();
+        document.getElementById('cfg-apikey').value = cfg.apiKey || '';
+        document.getElementById('cfg-whatsapp').value = cfg.whatsapp || APP_CONFIG.WHATSAPP_NUMBER;
+        cfgModal.classList.remove('hidden');
+        cfgModal.classList.add('flex');
+      };
+      const closeConfig = () => {
+        cfgModal.classList.add('hidden');
+        cfgModal.classList.remove('flex');
+      };
+      document.getElementById('btn-open-config').addEventListener('click', openConfig);
+      document.getElementById('btn-open-config-mobile').addEventListener('click', openConfig);
+      document.getElementById('btn-close-config').addEventListener('click', closeConfig);
+      document.getElementById('btn-cancel-config').addEventListener('click', closeConfig);
+      document.getElementById('btn-save-config').addEventListener('click', () => {
+        const data = {
+          apiKey: document.getElementById('cfg-apikey').value.trim(),
+          whatsapp: document.getElementById('cfg-whatsapp').value.trim() || APP_CONFIG.WHATSAPP_NUMBER
+        };
+        localStorage.setItem(CFG_KEY, JSON.stringify(data));
+        applyWhatsAppLinks();
+        closeConfig();
+        showToast('Configuración guardada localmente');
+      });
+
+      // -------------------- PESTAÑAS --------------------
+      const tabs = document.querySelectorAll('.suite-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      function switchTab(id) {
+        tabs.forEach((b) => {
+          const act = b.dataset.tab === id;
+          b.className = act
+            ? 'suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0F172A] text-white shadow-sm'
+            : 'suite-tab inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100';
+        });
+        panels.forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${id}`));
+      }
+      tabs.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('[data-jump-tab]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.jumpTab)));
+
+      // ==================== 1. PRECIOS ====================
+      const state = { fiscal: 'RI', currency: 'USD', ivaPct: 21, marginMode: 'costo', lastContado: 0, lastGanancia: 0, lastMargen: 0 };
+      const p1 = {
+        sku: document.getElementById('input-sku'), costo: document.getElementById('input-costo'), tc: document.getElementById('input-tc'),
+        fxBox: document.getElementById('fx-container'), margen: document.getElementById('input-margen'), comision: document.getElementById('input-comision'),
+        cargoFijo: document.getElementById('input-cargo-fijo'), envio: document.getElementById('input-envio'), pack: document.getElementById('input-packaging'),
+        iibb: document.getElementById('input-iibb'), banco: document.getElementById('input-banco'), desc: document.getElementById('input-descuento'),
+        c3: document.getElementById('input-c3'), c6: document.getElementById('input-c6'), c9: document.getElementById('input-c9'), c12: document.getElementById('input-c12'),
+      };
+
+      function calcularEscenario(par, finPct) {
+        const m = par.comisionPct / 100, f = finPct / 100, b = par.iibbPct / 100, bk = par.bancoPct / 100, d = par.descuentoPct / 100, v = par.ivaPct / 100, mg = par.margenPct / 100;
+        if (m + f + b + bk >= 0.9 || d >= 0.85) return { error: true, reason: 'Los porcentajes superan el límite viable.' };
+        const K = par.fiscal === 'RI' ? ((1 - b) / (1 + v)) - ((m + f) / 1.21) - bk : 1 - m - f - b - bk;
+        const baseFija = par.fiscal === 'RI' ? par.fijosARS / 1.21 : par.fijosARS;
+        let pv = 0, gan = 0;
+        if (par.marginMode === 'costo') {
+          if (K <= 0.05) return { error: true, reason: 'Costos e impuestos exceden la estructura viable.' };
+          gan = par.costoARS * mg;
+          pv = (par.costoARS + gan + baseFija) / K;
+        } else {
+          if (K - mg <= 0.03) return { error: true, reason: 'El margen sobre venta solicitado es demasiado alto.' };
+          pv = (par.costoARS + baseFija) / (K - mg);
+          gan = pv * mg;
+        }
+        return { error: false, pv, pub: pv / (1 - d), gan };
+      }
+
+      function updatePrecios() {
+        const costoIn = num(p1.costo, 0), tc = Math.max(1, num(p1.tc, 1200));
+        const costoARS = state.currency === 'USD' ? costoIn * tc : costoIn;
+        const fijosARS = num(p1.cargoFijo) + num(p1.envio) + num(p1.pack);
+        const par = {
+          costoARS, margenPct: num(p1.margen), marginMode: state.marginMode, comisionPct: num(p1.comision),
+          fijosARS, iibbPct: num(p1.iibb), bancoPct: num(p1.banco), ivaPct: state.ivaPct, descuentoPct: num(p1.desc), fiscal: state.fiscal
+        };
+        const res = calcularEscenario(par, 0);
+        const errBox = document.getElementById('calc-error'), resBox = document.getElementById('calc-results-container');
+        if (res.error) { errBox.textContent = res.reason; errBox.classList.remove('hidden'); resBox.classList.add('opacity-40'); return; }
+        errBox.classList.add('hidden'); resBox.classList.remove('opacity-40');
+
+        state.lastContado = res.pub; state.lastGanancia = res.gan; state.lastMargen = res.pv > 0 ? (res.gan / res.pv) * 100 : 0;
+        const roi = costoARS > 0 ? (res.gan / costoARS) * 100 : 0;
+        document.getElementById('result-contado').textContent = formatARS(res.pub);
+        document.getElementById('kpi-ganancia').textContent = formatARS(res.gan, 0);
+        document.getElementById('kpi-margen-real').textContent = state.lastMargen.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('kpi-roi').textContent = roi.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('seo-preview-price').textContent = formatARS(res.pub, 0);
+
+        const promoNote = document.getElementById('promo-note');
+        if (par.descuentoPct > 0) {
+          promoNote.classList.remove('hidden');
+          document.getElementById('promo-pct-label').textContent = `${par.descuentoPct}%`;
+          document.getElementById('promo-final-price').textContent = formatARS(res.pv);
+        } else promoNote.classList.add('hidden');
+
+        // Barra
+        const mlFijos = res.pv * (par.comisionPct / 100) + fijosARS;
+        const imp = Math.max(0, res.pv - costoARS - res.gan - mlFijos);
+        const tot = costoARS + res.gan + mlFijos + imp || 1;
+        const pC = (costoARS / tot) * 100, pG = (res.gan / tot) * 100, pM = (mlFijos / tot) * 100, pI = (imp / tot) * 100;
+        document.getElementById('bar-costo').style.width = pC + '%'; document.getElementById('pct-costo').textContent = pC.toFixed(0) + '%';
+        document.getElementById('bar-ganancia').style.width = pG + '%'; document.getElementById('pct-ganancia').textContent = pG.toFixed(0) + '%';
+        document.getElementById('bar-ml').style.width = pM + '%'; document.getElementById('pct-ml').textContent = pM.toFixed(0) + '%';
+        document.getElementById('bar-impuestos').style.width = pI + '%'; document.getElementById('pct-impuestos').textContent = pI.toFixed(0) + '%';
+
+        // Cuotas
+        [[3, p1.c3, 'c3'], [6, p1.c6, 'c6'], [9, p1.c9, 'c9'], [12, p1.c12, 'c12']].forEach(([n, el, id]) => {
+          const r = calcularEscenario(par, num(el));
+          document.getElementById(`result-${id}`).textContent = r.error ? 'No viable' : formatARS(r.pub, 0);
+          document.getElementById(`sub-${id}`).textContent = r.error ? '—' : `${n} x ${formatARS(r.pub / n, 0)}`;
+        });
+
+        // Comparador RI vs Mono
+        const rRI = calcularEscenario({ ...par, fiscal: 'RI' }, 0);
+        const rMo = calcularEscenario({ ...par, fiscal: 'MONO' }, 0);
+        document.getElementById('comp-ri-price').textContent = rRI.error ? '—' : formatARS(rRI.pub, 0);
+        document.getElementById('comp-mono-price').textContent = rMo.error ? '—' : formatARS(rMo.pub, 0);
+        if (!rRI.error && !rMo.error && rMo.pub > 0) {
+          const diff = ((rRI.pub - rMo.pub) / rMo.pub) * 100;
+          document.getElementById('comp-diff-badge').textContent = `RI ${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%`;
+        }
+      }
+
+      function setFiscal(f) {
+        state.fiscal = f;
+        document.querySelectorAll('.fiscal-btn').forEach((b) => {
+          const s = b.dataset.fiscal === f;
+          b.className = s ? 'fiscal-btn flex items-center justify-between px-4 py-3 rounded-xl border-2 border-[#0F172A] bg-white text-left' : 'fiscal-btn flex items-center justify-between px-4 py-3 rounded-xl border border-[#E2E8F0] bg-white/70 text-left';
+          b.querySelector('.fiscal-dot').className = s ? 'w-4 h-4 rounded-full border-4 border-[#0F172A] fiscal-dot' : 'w-4 h-4 rounded-full border border-slate-300 fiscal-dot';
+        });
+        document.getElementById('iva-mono-badge').classList.toggle('hidden', f !== 'MONO');
+        updatePrecios();
+      }
+      function setCurrency(c) {
+        state.currency = c;
+        document.getElementById('currency-usd').className = c === 'USD' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0F172A] text-white' : 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+        document.getElementById('currency-ars').className = c === 'ARS' ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0F172A] text-white' : 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+        p1.fxBox.classList.toggle('hidden', c !== 'USD');
+        updatePrecios();
+      }
+      function setIva(v) {
+        state.ivaPct = v;
+        document.querySelectorAll('.iva-btn').forEach((b) => {
+          const s = parseFloat(b.dataset.iva) === v;
+          b.className = s ? 'iva-btn py-2.5 rounded-xl text-sm font-bold border-2 border-[#0F172A] bg-white text-[#0F172A]' : 'iva-btn py-2.5 rounded-xl text-sm font-semibold border border-[#E2E8F0] bg-white text-slate-600';
+        });
+        updatePrecios();
+      }
+      function setMarginMode(m) {
+        state.marginMode = m;
+        document.getElementById('margin-mode-costo').className = m === 'costo' ? 'px-2 py-0.5 rounded-md bg-white text-[#0F172A] shadow-sm' : 'px-2 py-0.5 rounded-md text-slate-600';
+        document.getElementById('margin-mode-venta').className = m === 'venta' ? 'px-2 py-0.5 rounded-md bg-white text-[#0F172A] shadow-sm' : 'px-2 py-0.5 rounded-md text-slate-600';
+        updatePrecios();
+      }
+
+      Object.values(p1).forEach((el) => { if (el && el.tagName === 'INPUT') el.addEventListener('input', updatePrecios); });
+      document.querySelectorAll('.fiscal-btn').forEach((b) => b.addEventListener('click', () => setFiscal(b.dataset.fiscal)));
+      document.getElementById('currency-usd').addEventListener('click', () => setCurrency('USD'));
+      document.getElementById('currency-ars').addEventListener('click', () => setCurrency('ARS'));
+      document.querySelectorAll('.iva-btn').forEach((b) => b.addEventListener('click', () => setIva(parseFloat(b.dataset.iva))));
+      document.getElementById('margin-mode-costo').addEventListener('click', () => setMarginMode('costo'));
+      document.getElementById('margin-mode-venta').addEventListener('click', () => setMarginMode('venta'));
+      document.getElementById('btn-copy-contado').addEventListener('click', () => copyText(formatARS(state.lastContado), 'Precio Contado copiado'));
+      document.getElementById('btn-load-demo').addEventListener('click', () => {
+        p1.sku.value = 'Auriculares Bluetooth Sony WH-1000XM5 Negro'; p1.costo.value = 399; p1.tc.value = 1200; p1.margen.value = 35;
+        p1.comision.value = 14.5; p1.cargoFijo.value = 0; p1.envio.value = 8500; p1.pack.value = 1200; p1.iibb.value = 3.5; p1.banco.value = 1.2; p1.desc.value = 0;
+        setFiscal('RI'); setCurrency('USD'); setIva(21); setMarginMode('costo'); showToast('Ejemplo demo cargado');
+      });
+
+      // ==================== 2. INVERSA ====================
+      function updateInversa() {
+        const P = num(document.getElementById('inv-precio')), costo = num(document.getElementById('inv-costo'));
+        const m = num(document.getElementById('inv-comision')) / 100, b = num(document.getElementById('inv-iibb')) / 100;
+        const fijos = num(document.getElementById('inv-envio')) + num(document.getElementById('inv-pack'));
+        const f = document.getElementById('inv-fiscal').value;
+        let neto = 0, be = 0;
+        if (f === 'MONO') { const K = 1 - m - b; neto = P * K - fijos; be = K > 0.05 ? (costo + fijos) / K : 0; }
+        else { const v = f === 'RI105' ? 0.105 : 0.21; const K = ((1 - b) / (1 + v)) - (m / 1.21); neto = P * K - fijos / 1.21; be = K > 0.05 ? (costo + fijos / 1.21) / K : 0; }
+        const gan = neto - costo, mg = P > 0 ? (gan / P) * 100 : 0, roi = costo > 0 ? (gan / costo) * 100 : 0;
+        document.getElementById('inv-neto-mano').textContent = formatARS(neto);
+        const gEl = document.getElementById('inv-ganancia');
+        gEl.textContent = formatARS(gan); gEl.className = `text-2xl font-extrabold mt-1 ${gan >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        document.getElementById('inv-margen').textContent = mg.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('inv-roi').textContent = roi.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('inv-breakeven').textContent = formatARS(be, 0);
+        const sem = document.getElementById('inv-semaforo'), ico = document.getElementById('inv-semaforo-icon'), tit = document.getElementById('inv-semaforo-title'), dsc = document.getElementById('inv-semaforo-desc');
+        if (gan <= 0) {
+          sem.className = 'rounded-2xl p-5 border flex items-center gap-4 bg-rose-50 border-rose-200'; ico.className = 'w-11 h-11 rounded-xl bg-rose-500 text-white flex items-center justify-center font-extrabold text-xl shrink-0'; ico.textContent = '✕';
+          tit.className = 'text-base font-extrabold text-rose-900'; tit.textContent = 'A pérdida'; dsc.className = 'text-xs text-rose-800 mt-0.5'; dsc.textContent = `Necesitás al menos ${formatARS(be, 0)} para empatar.`;
+        } else if (mg < 12) {
+          sem.className = 'rounded-2xl p-5 border flex items-center gap-4 bg-amber-50 border-amber-200'; ico.className = 'w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold text-xl shrink-0'; ico.textContent = '!';
+          tit.className = 'text-base font-extrabold text-amber-900'; tit.textContent = 'Margen Ajustado'; dsc.className = 'text-xs text-amber-800 mt-0.5'; dsc.textContent = 'Cubre costos pero deja poco colchón ante devoluciones.';
+        } else {
+          sem.className = 'rounded-2xl p-5 border flex items-center gap-4 bg-emerald-50 border-emerald-200'; ico.className = 'w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xl shrink-0'; ico.textContent = '✓';
+          tit.className = 'text-base font-extrabold text-emerald-900'; tit.textContent = 'Operación Rentable'; dsc.className = 'text-xs text-emerald-800 mt-0.5'; dsc.textContent = 'El precio de competencia deja un margen saludable.';
+        }
+      }
+      ['inv-precio', 'inv-costo', 'inv-fiscal', 'inv-comision', 'inv-iibb', 'inv-envio', 'inv-pack'].forEach((id) => document.getElementById(id).addEventListener('input', updateInversa));
+
+      // ==================== 3. OFERTAS ====================
+      function updateOfertas() {
+        const P = num(document.getElementById('off-precio')), mg = num(document.getElementById('off-margen-actual')) / 100, d = Math.min(75, num(document.getElementById('off-pct'))) / 100;
+        const gBase = P * mg, pA = P * (1 - d), gA = gBase - (P - pA) * 0.78, mA = pA > 0 ? (gA / pA) * 100 : 0, pB = P / (1 - d);
+        document.getElementById('off-a-final').textContent = formatARS(pA, 0); document.getElementById('off-base-gain').textContent = formatARS(gBase, 0);
+        const gAEl = document.getElementById('off-a-gain'); gAEl.textContent = formatARS(gA, 0); gAEl.className = `text-base font-extrabold ${gA >= 0 ? 'text-amber-600' : 'text-rose-600'}`;
+        document.getElementById('off-a-margin').textContent = mA.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('off-a-status').textContent = gA <= 0 ? '¡A pérdida!' : 'Margen reducido';
+        document.getElementById('off-b-tachado').textContent = formatARS(pB, 0); document.getElementById('off-b-pct').textContent = `${(d * 100).toFixed(0)}%`;
+        document.getElementById('off-b-final').textContent = formatARS(P, 0); document.getElementById('off-b-gain').textContent = formatARS(gBase, 0);
+      }
+      ['off-precio', 'off-margen-actual', 'off-pct'].forEach((id) => document.getElementById(id).addEventListener('input', updateOfertas));
+      document.querySelectorAll('.off-preset-btn').forEach((b) => b.addEventListener('click', () => {
+        document.getElementById('off-pct').value = b.dataset.off;
+        document.querySelectorAll('.off-preset-btn').forEach((x) => (x.className = x === b ? 'off-preset-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white border border-[#0F172A]' : 'off-preset-btn px-3 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E8F0]'));
+        updateOfertas();
+      }));
+      document.getElementById('btn-sync-offer').addEventListener('click', () => {
+        document.getElementById('off-precio').value = Math.round(state.lastContado);
+        document.getElementById('off-margen-actual').value = Math.max(1, state.lastMargen).toFixed(1);
+        updateOfertas(); showToast('Datos sincronizados desde Precios');
+      });
+
+      // ==================== 4. ADS Y TERMÓMETRO ====================
+      function updateAds() {
+        const P = num(document.getElementById('ads-precio')), G = num(document.getElementById('ads-ganancia')), cons = num(document.getElementById('ads-conservar'));
+        const acosMax = P > 0 ? (G / P) * 100 : 0;
+        const roasMin = acosMax > 0 ? 100 / acosMax : 0;
+        const acosObj = Math.max(0, acosMax - cons);
+        const roasObj = acosObj > 0 ? 100 / acosObj : 0;
+        const budget = P * (acosObj / 100);
+        document.getElementById('ads-acos-max').textContent = acosMax.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('ads-roas-min').textContent = roasMin.toFixed(2).replace('.', ',') + 'x';
+        document.getElementById('ads-acos-obj').textContent = acosObj.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('ads-roas-obj').textContent = roasObj.toFixed(2).replace('.', ',') + 'x';
+        document.getElementById('ads-budget').textContent = formatARS(budget, 0);
+      }
+      ['ads-precio', 'ads-ganancia', 'ads-conservar'].forEach((id) => document.getElementById(id).addEventListener('input', updateAds));
+      document.getElementById('btn-sync-ads').addEventListener('click', () => {
+        document.getElementById('ads-precio').value = Math.round(state.lastContado);
+        document.getElementById('ads-ganancia').value = Math.round(state.lastGanancia);
+        updateAds(); showToast('Datos sincronizados en Mercado Ads');
+      });
+
+      function updateTermometro() {
+        const v = Math.max(1, num(document.getElementById('rep-ventas'), 1));
+        const r = num(document.getElementById('rep-reclamos')), c = num(document.getElementById('rep-cancel')), d = num(document.getElementById('rep-demoras'));
+        const pR = (r / v) * 100, pC = (c / v) * 100, pD = (d / v) * 100;
+        document.getElementById('rep-pct-rec').textContent = pR.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('rep-pct-can').textContent = pC.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('rep-pct-dem').textContent = pD.toFixed(1).replace('.', ',') + '%';
+
+        let level = 5; // 5=Verde Oscuro, 4=Verde Claro, 3=Amarillo, 2=Naranja, 1=Rojo
+        if (pR > 6 || pC > 6 || pD > 25) level = 1;
+        else if (pR > 4 || pC > 4 || pD > 20) level = 2;
+        else if (pR > 3 || pC > 3 || pD > 15) level = 3;
+        else if (pR > 2 || pC > 2 || pD > 10) level = 4;
+
+        const labels = { 5: ['Verde Oscuro (Óptimo)', 'bg-emerald-100 text-emerald-800'], 4: ['Verde Claro', 'bg-lime-100 text-lime-800'], 3: ['Amarillo (Alerta)', 'bg-yellow-100 text-yellow-800'], 2: ['Naranja (Riesgo)', 'bg-orange-100 text-orange-800'], 1: ['Rojo (Crítico)', 'bg-rose-100 text-rose-800'] };
+        const badge = document.getElementById('rep-badge');
+        badge.textContent = labels[level][0]; badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${labels[level][1]}`;
+
+        const baseColors = ['bg-rose-500', 'bg-orange-400', 'bg-yellow-400', 'bg-lime-400', 'bg-emerald-500'];
+        for (let i = 1; i <= 5; i++) {
+          const el = document.getElementById(`term-${i}`);
+          el.className = `${i === 1 ? 'rounded-l-full' : i === 5 ? 'rounded-r-full' : ''} transition-all ${i === level ? baseColors[i - 1] + ' ring-2 ring-slate-900 scale-y-110' : baseColors[i - 1] + '/25'}`;
+        }
+
+        const needR = pR > 2 ? Math.ceil(r / 0.02 - v) : 0;
+        const needC = pC > 2 ? Math.ceil(c / 0.02 - v) : 0;
+        const needD = pD > 10 ? Math.ceil(d / 0.10 - v) : 0;
+        const needMax = Math.max(needR, needC, needD);
+        document.getElementById('rep-recovery').textContent = needMax > 0
+          ? `Necesitás aprox. ${needMax} ventas limpias adicionales para volver a Verde Oscuro.`
+          : '¡Excelente! Tus métricas cumplen los umbrales de Verde Oscuro.';
+      }
+      ['rep-ventas', 'rep-reclamos', 'rep-cancel', 'rep-demoras'].forEach((id) => document.getElementById(id).addEventListener('input', updateTermometro));
+
+      // ==================== 5. LOGÍSTICA E IMPORTACIÓN ====================
+      let lastLandedUSD = 0;
+      function updateLanded() {
+        const fob = num(document.getElementById('imp-fob')), qty = Math.max(1, num(document.getElementById('imp-qty'), 1));
+        const flete = num(document.getElementById('imp-flete')), arancel = num(document.getElementById('imp-arancel')) / 100;
+        const local = num(document.getElementById('imp-local')), tc = Math.max(1, num(document.getElementById('imp-tc'), 1200));
+        const cif = fob * qty + flete;
+        const totalUSD = cif * (1 + arancel) + (local / tc);
+        lastLandedUSD = totalUSD / qty;
+        document.getElementById('imp-total-usd').textContent = 'USD ' + totalUSD.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('imp-unit-usd').textContent = 'USD ' + lastLandedUSD.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('imp-unit-ars').textContent = formatARS(lastLandedUSD * tc, 0);
+      }
+      ['imp-fob', 'imp-qty', 'imp-flete', 'imp-arancel', 'imp-local', 'imp-tc'].forEach((id) => document.getElementById(id).addEventListener('input', updateLanded));
+      document.getElementById('btn-send-landed').addEventListener('click', () => {
+        p1.costo.value = lastLandedUSD.toFixed(2);
+        p1.tc.value = document.getElementById('imp-tc').value;
+        setCurrency('USD'); switchTab('precios');
+        showToast('Costo Landed cargado en Precios');
+      });
+
+      function updateVolumetrico() {
+        const l = num(document.getElementById('vol-l')), a = num(document.getElementById('vol-a')), h = num(document.getElementById('vol-h')), kg = num(document.getElementById('vol-kg'));
+        const vol = (l * a * h) / 4000;
+        const bill = Math.max(vol, kg);
+        document.getElementById('vol-calc').textContent = vol.toFixed(2).replace('.', ',') + ' kg';
+        document.getElementById('vol-billable').textContent = bill.toFixed(2).replace('.', ',') + ' kg';
+        const al = document.getElementById('vol-alert');
+        if (vol > kg * 1.1) {
+          al.className = 'p-3 rounded-xl text-xs font-medium bg-amber-50 border border-amber-200 text-amber-800';
+          al.textContent = `Atención: Mercado Envíos te facturará por peso volumétrico (${vol.toFixed(2)} kg) en lugar de tu peso real (${kg.toFixed(2)} kg). Conviene achicar la caja para pagar menos envío.`;
+        } else {
+          al.className = 'p-3 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+          al.textContent = 'Óptimo: el tamaño de tu caja está bien aprovechado respecto al peso real del producto.';
+        }
+      }
+      ['vol-l', 'vol-a', 'vol-h', 'vol-kg'].forEach((id) => document.getElementById(id).addEventListener('input', updateVolumetrico));
+
+      // ==================== 6. SEO Y COPY IA ====================
+      const BANNED = ['envio gratis', 'envío gratis', 'oferta', 'cuotas', 'barato', 'descuento', 'nuevo', 'original', 'promo'];
+      function buildSeo() {
+        const parts = ['seo-producto', 'seo-marca', 'seo-modelo', 'seo-spec'].map((id) => document.getElementById(id).value.trim()).filter(Boolean);
+        document.getElementById('seo-final').value = parts.join(' ');
+        validateSeo();
+      }
+      function validateSeo() {
+        const t = document.getElementById('seo-final').value.trim(), len = t.length;
+        document.getElementById('seo-preview-title').textContent = t || 'Tu título aparecerá acá...';
+        const cnt = document.getElementById('seo-char-count'), bar = document.getElementById('seo-char-bar');
+        cnt.textContent = `${len} / 60`; bar.style.width = Math.min(100, (len / 60) * 100) + '%';
+        cnt.className = len > 60 || len === 0 ? 'text-rose-600' : len < 35 ? 'text-amber-600' : 'text-emerald-600';
+        bar.className = `h-full transition-all ${len > 60 || len === 0 ? 'bg-rose-500' : len < 35 ? 'bg-amber-400' : 'bg-emerald-500'}`;
+        const lower = t.toLowerCase();
+        const rules = [
+          [len >= 35 && len <= 60, 'Longitud ideal (35 a 60 caracteres).'],
+          [!/[!¡¿?*$#@%^&+=~<>|]/.test(t), 'Sin símbolos raros ni emojis.'],
+          [!BANNED.some((w) => lower.includes(w)), 'Sin palabras promocionales penalizadas por ML.']
+        ];
+        document.getElementById('seo-checks').innerHTML = rules.map(([ok, txt]) => `<li class="${ok ? 'text-slate-700' : 'text-rose-600 font-semibold'}">${ok ? '✓' : '✕'} ${txt}</li>`).join('');
+      }
+      document.querySelectorAll('.seo-part').forEach((el) => el.addEventListener('input', buildSeo));
+      document.getElementById('seo-final').addEventListener('input', validateSeo);
+      document.getElementById('btn-copy-seo').addEventListener('click', () => copyText(document.getElementById('seo-final').value, 'Título SEO copiado'));
+
+      // Copy IA (Gemini)
+      let copyMode = 'desc';
+      document.getElementById('copy-mode-desc').addEventListener('click', () => {
+        copyMode = 'desc';
+        document.getElementById('copy-mode-desc').className = 'px-3 py-1.5 rounded-lg bg-white text-[#0F172A] shadow-sm';
+        document.getElementById('copy-mode-reply').className = 'px-3 py-1.5 rounded-lg text-slate-600';
+        document.getElementById('copy-tone-wrapper').classList.add('hidden');
+      });
+      document.getElementById('copy-mode-reply').addEventListener('click', () => {
+        copyMode = 'reply';
+        document.getElementById('copy-mode-reply').className = 'px-3 py-1.5 rounded-lg bg-white text-[#0F172A] shadow-sm';
+        document.getElementById('copy-mode-desc').className = 'px-3 py-1.5 rounded-lg text-slate-600';
+        document.getElementById('copy-tone-wrapper').classList.remove('hidden');
+      });
+      document.getElementById('btn-generate-copy').addEventListener('click', async () => {
+        const input = document.getElementById('copy-input').value.trim();
+        if (!input) { showToast('Ingresá información primero', 'error'); return; }
+        const btn = document.getElementById('btn-generate-copy'), out = document.getElementById('copy-output');
+        btn.disabled = true; btn.textContent = 'Redactando con Gemini IA...'; out.value = 'Generando...';
+        try {
+          const sys = copyMode === 'desc'
+            ? 'Sos un experto en ventas de Mercado Libre Argentina. Redactá una descripción en español rioplatense, 100% TEXTO PLANO (prohibido HTML, negritas markdown ** o enlaces), lista para pegar en ML. Incluí: gancho inicial, beneficios en viñetas con guiones, qué incluye la caja, y 5 Preguntas Frecuentes breves.'
+            : `Sos un especialista en atención al cliente de Mercado Libre Argentina. Redactá una respuesta breve, clara y en español rioplatense en tono ${document.getElementById('copy-tone').value === 'comercial' ? 'comercial para cerrar la venta rápido' : 'empático y resolutivo para destrabar el reclamo sin llegar a mediación'}. Solo texto plano.`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${getApiKey()}`;
+          const res = await fetchWithBackoff(url, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: input }] }], systemInstruction: { parts: [{ text: sys }] } })
+          });
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!txt) throw new Error('Sin respuesta de texto.');
+          out.value = txt.trim();
+          showToast('Texto generado con éxito');
+        } catch (err) {
+          out.value = `Error: ${err.message}. Si estás en hosting propio, cargá tu Gemini API Key desde el botón "Configurar" del menú superior.`;
+          showToast('Error al generar texto', 'error');
+        } finally { btn.disabled = false; btn.textContent = 'Generar texto con Gemini IA'; }
+      });
+      document.getElementById('btn-copy-ai-text').addEventListener('click', () => copyText(document.getElementById('copy-output').value, 'Texto IA copiado'));
+
+      // ==================== 7. FOTOS IA ====================
+      const ai = { style: 'white', aspect: '1:1', refB64: null, refMime: null, currUrl: null, gallery: [] };
+      const STYLES = {
+        white: 'Professional e-commerce product photography on pure solid white background (#FFFFFF), soft studio lighting, centered product ~85% of frame, ultra sharp, zero text, zero watermarks, Mercado Libre cover style.',
+        lifestyle: 'Realistic lifestyle product photography in a bright modern everyday setting, natural daylight, shallow depth of field, high commercial quality, zero text.',
+        minimal: 'Minimalist studio product photography on soft neutral seamless background, soft natural shadows, premium aesthetic, zero text.',
+        macro: 'Close-up macro studio photography highlighting materials, textures and craftsmanship, crisp studio lighting, zero text.'
+      };
+      document.querySelectorAll('.ai-style-btn').forEach((b) => b.addEventListener('click', () => {
+        ai.style = b.dataset.style;
+        document.querySelectorAll('.ai-style-btn').forEach((x) => (x.className = x === b ? 'ai-style-btn text-left p-3 rounded-xl border-2 border-[#4F46E5] bg-indigo-50/60' : 'ai-style-btn text-left p-3 rounded-xl border border-[#E2E8F0] bg-white'));
+      }));
+      document.querySelectorAll('.ai-aspect-btn').forEach((b) => b.addEventListener('click', () => {
+        ai.aspect = b.dataset.aspect;
+        document.querySelectorAll('.ai-aspect-btn').forEach((x) => (x.className = x === b ? 'ai-aspect-btn py-2 rounded-xl text-xs font-bold border-2 border-[#4F46E5] bg-white' : 'ai-aspect-btn py-2 rounded-xl text-xs font-semibold border border-[#E2E8F0] bg-white text-slate-600'));
+      }));
+      document.getElementById('btn-pull-product-ai').addEventListener('click', () => {
+        document.getElementById('ai-prompt').value = p1.sku.value.trim() || document.getElementById('seo-final').value.trim();
+        showToast('Producto copiado al prompt');
+      });
+
+      const dropzone = document.getElementById('ai-dropzone'), fileIn = document.getElementById('ai-file-input');
+      function loadRef(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const r = new FileReader();
+        r.onload = (e) => {
+          ai.refMime = file.type; ai.refB64 = e.target.result.split(',')[1];
+          document.getElementById('ai-ref-thumb').src = e.target.result;
+          document.getElementById('ai-ref-name').textContent = file.name;
+          document.getElementById('ai-dropzone-empty').classList.add('hidden');
+          document.getElementById('ai-dropzone-preview').classList.remove('hidden');
+          document.getElementById('btn-remove-ref').classList.remove('hidden');
+        };
+        r.readAsDataURL(file);
+      }
+      dropzone.addEventListener('click', () => fileIn.click());
+      fileIn.addEventListener('change', (e) => loadRef(e.target.files[0]));
+      dropzone.addEventListener('dragover', (e) => e.preventDefault());
+      dropzone.addEventListener('drop', (e) => { e.preventDefault(); loadRef(e.dataTransfer.files[0]); });
+      document.getElementById('btn-remove-ref').addEventListener('click', (e) => {
+        e.stopPropagation(); ai.refB64 = null; fileIn.value = '';
+        document.getElementById('ai-dropzone-empty').classList.remove('hidden');
+        document.getElementById('ai-dropzone-preview').classList.add('hidden');
+        document.getElementById('btn-remove-ref').classList.add('hidden');
+      });
+
+      function showAiImg(url) {
+        ai.currUrl = url;
+        document.getElementById('ai-result-img').src = url;
+        document.getElementById('ai-result-img').classList.remove('hidden');
+        document.getElementById('ai-empty-state').classList.add('hidden');
+        document.getElementById('ai-loading-state').classList.add('hidden');
+        document.getElementById('ai-result-actions').classList.remove('hidden');
+      }
+      function renderGallery() {
+        if (!ai.gallery.length) return;
+        document.getElementById('ai-gallery-wrapper').classList.remove('hidden');
+        const g = document.getElementById('ai-gallery');
+        g.innerHTML = ai.gallery.map((u, i) => `<button type="button" data-gi="${i}" class="w-12 h-12 rounded-lg overflow-hidden border-2 ${u === ai.currUrl ? 'border-[#FFE600]' : 'border-slate-700'} bg-white shrink-0"><img src="${u}" class="w-full h-full object-contain"/></button>`).join('');
+        g.querySelectorAll('[data-gi]').forEach((b) => b.addEventListener('click', () => { showAiImg(ai.gallery[b.dataset.gi]); renderGallery(); }));
+      }
+
+      document.getElementById('btn-generate-ai').addEventListener('click', async () => {
+        const desc = document.getElementById('ai-prompt').value.trim();
+        const err = document.getElementById('ai-error-box');
+        if (!desc && !ai.refB64) { err.textContent = 'Describí el producto o subí una foto.'; err.classList.remove('hidden'); return; }
+        err.classList.add('hidden');
+        const btn = document.getElementById('btn-generate-ai'); btn.disabled = true;
+        document.getElementById('ai-btn-text').textContent = 'Generando con IA...';
+        document.getElementById('ai-empty-state').classList.add('hidden');
+        document.getElementById('ai-result-img').classList.add('hidden');
+        document.getElementById('ai-loading-state').classList.remove('hidden');
+        try {
+          const prompt = ai.refB64
+            ? `Transform this product photo keeping the exact product faithful. Product: ${desc}. Style: ${STYLES[ai.style]}`
+            : `Photorealistic e-commerce photograph of: ${desc}. Style: ${STYLES[ai.style]}`;
+          const parts = [{ text: prompt }];
+          if (ai.refB64) parts.push({ inlineData: { mimeType: ai.refMime || 'image/png', data: ai.refB64 } });
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${getApiKey()}`;
+          const res = await fetchWithBackoff(url, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseModalities: ai.refB64 ? ['TEXT', 'IMAGE'] : ['IMAGE'], imageConfig: { aspectRatio: ai.aspect } } })
+          });
+          const data = await res.json();
+          const imgPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+          if (!imgPart) throw new Error('No se recibió imagen.');
+          const imgUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+          ai.gallery.unshift(imgUrl); showAiImg(imgUrl); renderGallery(); showToast('¡Foto generada!');
+        } catch (e) {
+          document.getElementById('ai-loading-state').classList.add('hidden');
+          if (ai.currUrl) document.getElementById('ai-result-img').classList.remove('hidden'); else document.getElementById('ai-empty-state').classList.remove('hidden');
+          err.textContent = `Error: ${e.message}. Si estás en hosting propio, configurá tu Gemini API Key arriba.`; err.classList.remove('hidden');
+        } finally { btn.disabled = false; document.getElementById('ai-btn-text').textContent = 'Generar Foto con IA'; }
+      });
+      document.getElementById('btn-download-ai').addEventListener('click', () => {
+        if (!ai.currUrl) return;
+        const a = document.createElement('a'); a.href = ai.currUrl; a.download = `foto-ml-${Date.now()}.png`; a.click();
+      });
+      document.getElementById('btn-apply-seo').addEventListener('click', () => {
+        if (!ai.currUrl) return;
+        document.getElementById('seo-preview-img').src = ai.currUrl;
+        document.getElementById('seo-preview-img').classList.remove('hidden');
+        document.getElementById('seo-preview-placeholder').classList.add('hidden');
+        showToast('Foto aplicada en 6. SEO y Copy IA');
+      });
+
+      // ==================== 8. CATÁLOGO Y COMBOS ====================
+      const CAT_KEY = 'calcml_pro_catalog_v1';
+      const DEFAULT_CAT = [
+        { id: 'd1', sku: 'Auriculares Bluetooth Sony WH-1000XM5 Negro', currency: 'USD', costo: 399, tc: 1200, fiscal: 'RI', ivaPct: 21, margenPct: 35, marginMode: 'costo', comisionPct: 14.5, fijosARS: 9700, iibbPct: 3.5, bancoPct: 1.2, descuentoPct: 0 },
+        { id: 'd2', sku: 'Cafetera Express Oster PrimaLatte II Acero', currency: 'ARS', costo: 285000, tc: 1200, fiscal: 'RI', ivaPct: 21, margenPct: 30, marginMode: 'costo', comisionPct: 14.5, fijosARS: 9500, iibbPct: 3.5, bancoPct: 1.2, descuentoPct: 0 }
+      ];
+      let catalog = (() => { try { const r = localStorage.getItem(CAT_KEY); return r ? JSON.parse(r) : [...DEFAULT_CAT]; } catch { return [...DEFAULT_CAT]; } })();
+      const selectedComboIds = new Set();
+
+      function calcItem(it) {
+        return calcularEscenario({
+          costoARS: it.currency === 'USD' ? it.costo * it.tc : it.costo,
+          margenPct: it.margenPct, marginMode: it.marginMode || 'costo', comisionPct: it.comisionPct,
+          fijosARS: it.fijosARS, iibbPct: it.iibbPct, bancoPct: it.bancoPct, ivaPct: it.ivaPct, descuentoPct: it.descuentoPct || 0, fiscal: it.fiscal
+        }, 0);
+      }
+      function updateCombo() {
+        const items = catalog.filter((i) => selectedComboIds.has(i.id));
+        document.getElementById('combo-count').textContent = `${items.length} seleccionados`;
+        if (items.length < 2) {
+          document.getElementById('combo-empty').classList.remove('hidden');
+          document.getElementById('combo-results').classList.add('hidden');
+          return;
+        }
+        document.getElementById('combo-empty').classList.add('hidden');
+        document.getElementById('combo-results').classList.remove('hidden');
+        const sumPub = items.reduce((acc, it) => acc + (calcItem(it).pub || 0), 0);
+        const fijosList = items.map((i) => i.fijosARS || 0);
+        const maxFijo = Math.max(...fijosList);
+        const ahorroFijos = fijosList.reduce((a, b) => a + b, 0) - maxFijo;
+        const comboPrice = Math.max(0, sumPub - ahorroFijos * 1.15);
+        document.getElementById('combo-sep').textContent = formatARS(sumPub, 0);
+        document.getElementById('combo-save').textContent = formatARS(ahorroFijos, 0);
+        document.getElementById('combo-price').textContent = formatARS(comboPrice, 0);
+      }
+      function renderCatalog() {
+        localStorage.setItem(CAT_KEY, JSON.stringify(catalog));
+        document.getElementById('catalog-count-badge').textContent = catalog.length;
+        const tb = document.getElementById('catalog-tbody');
+        if (!catalog.length) { tb.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-xs text-slate-500">Sin productos guardados.</td></tr>'; updateCombo(); return; }
+        tb.innerHTML = catalog.map((it) => {
+          const r = calcItem(it);
+          return `<tr class="hover:bg-slate-50">
+            <td class="py-3 px-3 text-center"><input type="checkbox" data-cb-id="${it.id}" ${selectedComboIds.has(it.id) ? 'checked' : ''} class="w-4 h-4 accent-[#2563EB] cursor-pointer"/></td>
+            <td class="py-3 px-4 font-semibold text-[#0F172A] max-w-xs truncate">${it.sku}</td>
+            <td class="py-3 px-4 text-xs">${it.currency === 'USD' ? `USD ${it.costo} (TC $${it.tc})` : formatARS(it.costo, 0)}</td>
+            <td class="py-3 px-4 font-extrabold">${r.error ? '—' : formatARS(r.pub, 0)}</td>
+            <td class="py-3 px-4 font-bold text-emerald-600">${r.error ? '—' : formatARS(r.gan, 0)}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+              <button type="button" data-load="${it.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-[#FFE600]">Cargar</button>
+              <button type="button" data-del="${it.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50">Eliminar</button>
+            </td>
+          </tr>`;
+        }).join('');
+        tb.querySelectorAll('[data-cb-id]').forEach((cb) => cb.addEventListener('change', () => {
+          if (cb.checked) selectedComboIds.add(cb.dataset.cbId); else selectedComboIds.delete(cb.dataset.cbId);
+          updateCombo();
+        }));
+        tb.querySelectorAll('[data-load]').forEach((b) => b.addEventListener('click', () => {
+          const it = catalog.find((x) => x.id === b.dataset.load); if (!it) return;
+          p1.sku.value = it.sku; p1.costo.value = it.costo; p1.tc.value = it.tc; p1.margen.value = it.margenPct;
+          p1.comision.value = it.comisionPct; p1.envio.value = it.fijosARS; p1.cargoFijo.value = 0; p1.pack.value = 0;
+          setFiscal(it.fiscal); setCurrency(it.currency); setIva(it.ivaPct); switchTab('precios'); showToast('Producto cargado');
+        }));
+        tb.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+          selectedComboIds.delete(b.dataset.del); catalog = catalog.filter((x) => x.id !== b.dataset.del); renderCatalog(); showToast('Producto eliminado');
+        }));
+        updateCombo();
+      }
+      document.getElementById('btn-save-catalog').addEventListener('click', () => {
+        catalog.unshift({
+          id: 'p-' + Date.now(), sku: p1.sku.value.trim() || `Producto ${catalog.length + 1}`, currency: state.currency,
+          costo: num(p1.costo), tc: Math.max(1, num(p1.tc, 1200)), fiscal: state.fiscal, ivaPct: state.ivaPct,
+          margenPct: num(p1.margen), marginMode: state.marginMode, comisionPct: num(p1.comision),
+          fijosARS: num(p1.cargoFijo) + num(p1.envio) + num(p1.pack), iibbPct: num(p1.iibb), bancoPct: num(p1.banco), descuentoPct: num(p1.desc)
+        });
+        renderCatalog(); showToast('Guardado en Mi Catálogo');
+      });
+      document.getElementById('btn-bulk-update-usd').addEventListener('click', () => {
+        const tc = num(document.getElementById('cat-bulk-tc')); if (tc <= 0) return;
+        let n = 0; catalog = catalog.map((it) => (it.currency === 'USD' ? (n++, { ...it, tc }) : it));
+        renderCatalog(); showToast(`${n} producto(s) USD recalculados a $${tc}`);
+      });
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const head = ['SKU', 'Moneda', 'Costo', 'TC', 'Fiscal', 'PublicacionARS', 'GananciaARS'];
+        const rows = catalog.map((it) => { const r = calcItem(it); return [`"${it.sku.replace(/"/g, '""')}"`, it.currency, it.costo, it.tc, it.fiscal, r.error ? 0 : r.pub.toFixed(2).replace('.', ','), r.error ? 0 : r.gan.toFixed(2).replace('.', ',')].join(';'); });
+        const blob = new Blob(['\uFEFF' + [head.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `calcml-catalogo-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+        showToast('CSV exportado para Excel');
+      });
+
+      // -------------------- ACORDEONES Y MOBILE --------------------
+      document.getElementById('toggle-conditions').addEventListener('click', () => {
+        const open = document.getElementById('conditions-panel').classList.toggle('open');
+        document.getElementById('conditions-chevron').classList.toggle('rotate-180', open);
+      });
+      document.querySelectorAll('.faq-trigger').forEach((tr) => tr.addEventListener('click', () => {
+        const item = tr.closest('.faq-item');
+        const open = item.querySelector('.accordion-content').classList.toggle('open');
+        item.querySelector('.faq-chevron').classList.toggle('rotate-180', open);
+      }));
+      const mobBtn = document.getElementById('mobile-menu-btn'), mobMenu = document.getElementById('mobile-menu');
+      mobBtn.addEventListener('click', () => {
+        const open = mobMenu.classList.toggle('hidden');
+        document.getElementById('menu-icon-open').classList.toggle('hidden', !open);
+        document.getElementById('menu-icon-close').classList.toggle('hidden', open);
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => mobMenu.classList.add('hidden')));
+
+      // -------------------- INIT --------------------
+      document.getElementById('brand-name-nav').textContent = APP_CONFIG.BRAND_NAME;
+      document.getElementById('brand-name-footer').textContent = APP_CONFIG.BRAND_NAME;
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      applyWhatsAppLinks();
+      updatePrecios(); updateInversa(); updateOfertas(); updateAds(); updateTermometro(); updateLanded(); updateVolumetrico(); buildSeo(); renderCatalog();
+    })();
+  </script>
+</body>
+</html>
